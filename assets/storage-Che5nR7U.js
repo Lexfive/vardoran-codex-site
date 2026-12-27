@@ -1,0 +1,8 @@
+import{Xt as e,qt as t}from"./index-B335diLP.js";var n=()=>Math.random().toString(36).slice(2,10),r=t.storageCategories;function i(e){return e.kind===`weapon`?`armas`:e.kind===`armor`||e.cat===`Bag`||e.cat===`Saddle`?`armaduras`:e.kind===`jewel`||e.kind===`jewelry`?`joias`:e.kind===`consumable`?`pocoes`:e.cat===`Shard`?`armas`:[`wood`,`hallow-wood`,`cursed-wood`,`gloom-wood`,`corrupted-oak`,`plank`,`reinforced-plank`,`sawdust`,`plant-fibre`].includes(e.id)?`madeira`:r.find(t=>t.cats.includes(e.cat))?.id??`outros`}var a=e.filter(e=>!e.generic&&e.cat!==`Creature`&&(e.kind===`material`||e.kind===`consumable`||e.kind===`jewelry`||e.kind===`weapon`||e.kind===`armor`||e.kind===`other`));function o(e,t){for(let n of t)for(let t of n.chests)if(t.items.includes(e.id))return{depot:n,chest:t,explicit:!0};let n=i(e);for(let e of t)for(let t of e.chests)if(t.cats.includes(n))return{depot:e,chest:t,explicit:!1};return null}var s=e=>(t.templates.find(t=>t.id===e)?.depots??[]).map(e=>({id:n(),name:e.name,chests:e.chests.map(([e,t])=>({id:n(),name:e,cats:[...t],items:[]}))}));function c(t,n){return t.map(i=>`# ${i.name}
+`+i.chests.map(i=>{let s=a.filter(e=>n[e.id]>0&&o(e,t)?.chest===i).map(e=>`    ${n[e.id]} × ${e.pt}`),c=i.items.filter(e=>!(n[e]>0)).map(t=>e.find(e=>e.id===t)?.pt).filter(Boolean);return`- ${i.name} [${i.cats.map(e=>r.find(t=>t.id===e)?.name).join(`, `)||`sem categoria`}]`+(s.length?`
+`+s.join(`
+`):``)+(c.length?`
+    Reservado para: ${c.join(`, `)}`:``)}).join(`
+`)).join(`
+
+`)}export{s as a,c as i,a as n,o,i as r,n as s,r as t};
